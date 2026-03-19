@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LWC • Weekend & Weekday Trade Setups</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #0a0e17;
+      color: #e2e8f0;
+      margin: 0;
+      line-height: 1.6;
+    }
+    h1, h2, h3 {
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .section-title {
+      font-size: clamp(2.5rem, 8vw, 3.5rem);
+      line-height: 1.1;
+      margin-bottom: 2rem;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid #374151;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2), 0 4px 6px -2px rgba(0,0,0,0.05);
+    }
+    .btn-primary {
+      background: #3b82f6;
+      color: white;
+      font-weight: 600;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      transition: background 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+    .btn-success {
+      background: #10b981;
+      color: white;
+      font-weight: 600;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-success:hover {
+      background: #059669;
+      transform: translateY(-2px);
+    }
+    nav {
+      background: rgba(17,24,39,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #374151;
+    }
+    .accent-blue { color: #60a5fa; }
+    .accent-green { color: #34d399; }
+    form input, form select {
+      background: #1f2937;
+      border: 1px solid #4b5563;
+      color: #e2e8f0;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      width: 100%;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    form input:focus, form select:focus {
+      border-color: #60a5fa;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.3);
+    }
+    .testimonial-img {
+      max-height: 280px;
+      width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid #374151;
+    }
+    #mobile-menu {
+      transition: max-height 0.4s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <img src="https://i.postimg.cc/rFTyYHgT/Screenshot-20260318-173858.jpg" alt="LWC Logo" class="h-10 sm:h-12 w-auto">
+        <span class="text-2xl sm:text-3xl font-bold text-white">LWC</span>
+      </div>
+
+      <div class="hidden md:flex items-center gap-6 lg:gap-8 text-base font-medium">
+        <a href="#home" class="hover:text-blue-400 transition">Home</a>
+        <a href="#how" class="hover:text-blue-400 transition">How It Works</a>
+        <a href="#perks" class="hover:text-blue-400 transition">Perks</a>
+        <a href="#events" class="hover:text-blue-400 transition">Trade Events</a>
+        <a href="#testimonials" class="hover:text-blue-400 transition">Testimonials</a>
+      </div>
+
+      <a href="https://t.me/+Ykqiah9gSCBjOWFk" target="_blank" rel="noopener noreferrer"
+         class="btn-primary text-base sm:text-lg font-semibold px-5 sm:px-8 py-3 sm:py-4 hidden md:block">
+        Join Telegram
+      </a>
+
+      <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-gray-900 border-b border-gray-700 overflow-hidden max-h-0">
+      <div class="px-4 py-6 flex flex-col gap-5 text-lg font-medium">
+        <a href="#home" class="hover:text-blue-400 transition">Home</a>
+        <a href="#how" class="hover:text-blue-400 transition">How It Works</a>
+        <a href="#perks" class="hover:text-blue-400 transition">Perks</a>
+        <a href="#events" class="hover:text-blue-400 transition">Trade Events</a>
+        <a href="#testimonials" class="hover:text-blue-400 transition">Testimonials</a>
+        <a href="https://t.me/+Ykqiah9gSCBjOWFk" target="_blank" rel="noopener noreferrer"
+           class="btn-primary text-center mt-4 py-4 text-xl">
+          👉 Join Telegram Community
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="pt-28 sm:pt-32 pb-16 sm:pb-24 bg-gradient-to-b from-[#0a0e17] to-[#111827] min-h-screen flex items-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+      <h1 class="section-title">
+        Weekend & Weekday<br>
+        <span class="accent-blue">Trade Setups</span><br>
+        from LWC
+      </h1>
+      <p class="text-lg sm:text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto mb-8 sm:mb-10">
+        Fund once with Vault Markets or HFM → Upload screenshot of funded account → Get instant access to our private Telegram signals group.
+      </p>
+      <a href="https://t.me/+Ykqiah9gSCBjOWFk" target="_blank" rel="noopener noreferrer"
+         class="btn-primary inline-block text-xl sm:text-2xl px-10 sm:px-12 py-4 sm:py-5">
+        👉 Join Telegram Community Now
+      </a>
+    </div>
+  </section>
+
+  <!-- CHOOSE YOUR POWER -->
+  <section class="py-16 sm:py-20 bg-[#111827]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="text-center text-4xl sm:text-5xl font-bold mb-12 sm:mb-16">Choose Your Power</h2>
+      <div class="grid md:grid-cols-2 gap-8 sm:gap-10">
+        <div class="card">
+          <div class="bg-blue-600 text-white px-5 sm:px-6 py-2 sm:py-3 font-semibold text-base sm:text-lg inline-block mb-5">Beginner – R100–R1000</div>
+          <h3 class="text-3xl sm:text-4xl font-bold mb-5 accent-blue">Vault Markets</h3>
+          <ul class="space-y-3 sm:space-y-4 text-base sm:text-lg text-gray-300">
+            <li>Best for Weekend Trading</li>
+            <li>Min R100 deposit</li>
+            <li>VIX75 • VIX100 signals Mon–Sun</li>
+            <li>NAS100 • US30 signals on weekends</li>
+            <li>400% Credit Bonus</li>
+          </ul>
+          <a href="https://vaultmarkets.trade/sign-up/?brd=1&sidc=E466503E-BD44-48E9-A543-53BB5944C692" target="_blank" rel="noopener noreferrer"
+             class="btn-primary block mt-6 sm:mt-8 text-center text-lg sm:text-xl py-4">
+            👉 Start with Vault Markets
+          </a>
+        </div>
+
+        <div class="card">
+          <div class="bg-green-600 text-white px-5 sm:px-6 py-2 sm:py-3 font-semibold text-base sm:text-lg inline-block mb-5">Advanced – R1000+</div>
+          <h3 class="text-3xl sm:text-4xl font-bold mb-5 accent-green">HFM</h3>
+          <ul class="space-y-3 sm:space-y-4 text-base sm:text-lg text-gray-300">
+            <li>Best for NASDAQ, US30 & GOLD</li>
+            <li>Min $50 / R1000 deposit</li>
+            <li>Indices volatile – larger deposits needed</li>
+            <li>NAS100 • US30 • GOLD Mon–Fri</li>
+            <li>Mentorship & signals unlocked</li>
+          </ul>
+          <a href="https://register.hfm.com/za/en/new-live-account/?refid=10375759" target="_blank" rel="noopener noreferrer"
+             class="btn-success block mt-6 sm:mt-8 text-center text-lg sm:text-xl py-4">
+            👉 Start with HFM
+          </a>
+        </div>
+      </div>
+      <div class="mt-10 sm:mt-12 bg-gray-800 text-center py-6 sm:py-8 px-5 sm:px-6 rounded-xl border border-gray-700 text-lg sm:text-xl font-medium">
+        After funding → Screenshot live funded account → Upload below → Get added to signals group
+      </div>
+    </div>
+  </section>
+
+  <!-- HOT PROMOTIONS -->
+  <section class="py-16 sm:py-20 bg-[#0a0e17]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="text-center text-4xl sm:text-5xl font-bold mb-12 sm:mb-16">Hot Promotions – Don't Miss Out</h2>
+      <div class="grid md:grid-cols-2 gap-8 sm:gap-10">
+        <div class="card">
+          <h3 class="text-2xl sm:text-3xl font-bold mb-5 accent-blue">Vault Markets Promotions</h3>
+          <p class="text-base sm:text-lg text-gray-300 mb-5">Don't have money to start trading? That's OK!</p>
+          <ul class="space-y-3 sm:space-y-4 text-base sm:text-lg text-gray-300">
+            <li>✅ Vault Markets will fund you R250 (profits only withdrawable)</li>
+            <li>Terms: Sign up as new client</li>
+            <li>🔥 400% bonus credit on any deposit</li>
+            <li>Weekend signals available: Gold, US30, NAS100, VIX75 & VIX100</li>
+          </ul>
+          <a href="https://vaultmarkets.trade/sign-up/?brd=1&sidc=E466503E-BD44-48E9-A543-53BB5944C692" target="_blank" rel="noopener noreferrer"
+             class="btn-primary block mt-6 sm:mt-8 text-center text-lg sm:text-xl py-4">
+            👉 Claim Vault Bonus Now
+          </a>
+        </div>
+
+        <div class="card">
+          <h3 class="text-2xl sm:text-3xl font-bold mb-5 accent-green">HFM Promotions</h3>
+          <ul class="space-y-3 sm:space-y-4 text-base sm:text-lg text-gray-300">
+            <li>Fund min R1000 and trade GOLD</li>
+            <li>Every GOLD trade = 1 entry into HFM Lucky Draw</li>
+            <li>💎 Prizes announced on HFM Instagram: Mercedes Benz, iPhone 13 + more!</li>
+          </ul>
+          <a href="https://register.hfm.com/za/en/new-live-account/?refid=10375759" target="_blank" rel="noopener noreferrer"
+             class="btn-success block mt-6 sm:mt-8 text-center text-lg sm:text-xl py-4">
+            👉 Start Trading Gold & Enter Draw
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERKS -->
+  <section id="perks" class="py-16 sm:py-20 bg-[#111827]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="text-center text-4xl sm:text-5xl font-bold mb-12 sm:mb-16">What You Unlock After Approval 🔥</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div class="card text-center">
+          <div class="text-5xl sm:text-6xl mb-4">📈</div>
+          <h3 class="text-xl sm:text-2xl font-bold mb-3 accent-blue">Private Telegram Signals</h3>
+          <p class="text-gray-300 text-sm sm:text-base">
+            Vault: VIX75/VIX100 Mon–Sun + Weekend NAS/US30<br>
+            HFM: NAS100/US30/GOLD Mon–Fri
+          </p>
+        </div>
+        <div class="card text-center">
+          <div class="text-5xl sm:text-6xl mb-4">🎥</div>
+          <h3 class="text-xl sm:text-2xl font-bold mb-3 accent-blue">R5,000 Video Course</h3>
+          <p class="text-yellow-400 font-semibold text-lg sm:text-xl">Now only R1,000!</p>
+          <p class="mt-3 text-gray-300 text-sm sm:text-base">Plus bonus courses:</p>
+          <ul class="mt-2 space-y-1 text-sm sm:text-base text-gray-300">
+            <li>Make Money Online Course</li>
+            <li>Fitness/Nutrition Course from SA athletes</li>
+          </ul>
+        </div>
+        <div class="card text-center">
+          <div class="text-5xl sm:text-6xl mb-4">📹</div>
+          <h3 class="text-xl sm:text-2xl font-bold mb-3 accent-blue">Live Zoom & TikTok Sessions</h3>
+          <p class="text-gray-300 text-sm sm:text-base">
+            Weekly live trading on TikTok<br>16:00–17:00 Mon + Wed<br>with DaltaForce – CEO of LWC
+          </p>
+        </div>
+        <div class="card text-center">
+          <div class="text-5xl sm:text-6xl mb-4">🎟️</div>
+          <h3 class="text-xl sm:text-2xl font-bold mb-3 accent-blue">Cape Town Live Events</h3>
+          <p class="text-gray-300 text-sm sm:text-base">
+            In-person sessions hosted by DaltaForce<br>Network • Learn • Trade LIVE
+          </p>
+          <p class="mt-3 font-semibold text-yellow-400 text-sm sm:text-base">Vault 400% Bonus<br>Deposit R3,000 → Trade to R9,000 at events</p>
+          <a href="https://vaultmarkets.trade/sign-up/?brd=1&sidc=E466503E-BD44-48E9-A543-53BB5944C692" target="_blank" rel="noopener noreferrer"
+             class="btn-primary mt-4 sm:mt-6 block text-base sm:text-lg py-3">
+            👉 Claim 400% Bonus Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRADE EVENTS -->
+  <section id="events" class="py-16 sm:py-20 bg-[#0a0e17]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+      <h2 class="text-4xl sm:text-5xl font-bold mb-10 sm:mb-12">Trade Events 🔥</h2>
+      <div class="card max-w-4xl mx-auto">
+        <h3 class="text-3xl sm:text-4xl font-bold mb-6 accent-blue">Next Seminar: June 5th</h3>
+        <p class="text-lg sm:text-xl text-gray-300 mb-6 sm:mb-8">
+          Join our exclusive live trade event in Cape Town!<br>
+          Network with top traders • Learn killer setups • Trade LIVE with DaltaForce
+        </p>
+
+        <div class="mb-8 sm:mb-10">
+          <div class="aspect-w-16 aspect-h-9 rounded-lg overflow-hidden border border-gray-700 shadow-xl">
+            <iframe 
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/JoQh9YAvSNg?start=177"
+              title="LWC Trade Event / Community Value Video"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <a href="YOUR_EVENT_LINK_HERE" target="_blank" rel="noopener noreferrer"
+           class="btn-primary inline-block text-xl sm:text-2xl px-10 sm:px-12 py-4 sm:py-5">
+          👉 View Event Details
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="py-16 sm:py-20 bg-[#111827]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="text-center text-4xl sm:text-5xl font-bold mb-12 sm:mb-16">How It Works – 4 Simple Steps</h2>
+      <div class="grid md:grid-cols-4 gap-6 sm:gap-8">
+        <div class="card text-center">
+          <div class="text-5xl sm:text-6xl font-bold text-blue-400 mb-4">01</div>
+          <h3 class="text-xl sm:text-2xl font-bold mb-3">Choose & Fund</h3>
+          <p class="text-gray-300 text-sm sm:text-base">
+            IF ONLY WANT TO DEPOSIT R100 - R1000<br>
+            CREATE VAULT MARKETS ACC<br>
+            GET (400% bonus)<br><br>
+            IF WANT NASDAQ, US30 AND GOLD SIGNALS MONDAY - FRIDAY<br>
+            CREATE HFM TRADE ACCOUNT<br>
+            FUND TRADE ACCOUNT MINIMUM OF R1000 / $50
+          </p>
+        </div>
+        <div class="card text-center">
+          <div class="text-5xl sm:text-6xl font-bold text-blue-400 mb-4">02</div>
+          <h3 class="text-xl sm:text-2xl font-bold mb-3">Screenshot Funded Account</h3>
+        </div>
+        <div class="card text-center">
+          <div class="text-5xl sm:text-6xl font-bold text-blue-400 mb-4">03</div>
+          <h3 class="text-xl sm:text-2xl font-bold mb-3">Fill in Form</h3>
+          <form id="access-form" class="mt-4 sm:mt-6 space-y-3 sm:space-y-4">
+            <input type="text" placeholder="Name:" required>
+            <input type="text" placeholder="Surname:" required>
+            <input type="tel" placeholder="Phone Number:" required>
+            <input type="email" placeholder="Email Address:" required>
+            <select required>
+              <option value="" disabled selected>Which broker?</option>
+              <option>Vault Markets</option>
+              <option>HFM</option>
+            </select>
+            <input type="file" accept="image/*" required class="p-2 sm:p-3">
+            <button type="submit" class="btn-primary w-full mt-3 sm:mt-4 text-lg sm:text-xl py-4">
+              👉 Upload & Get Access
+            </button>
+          </form>
+          <p class="mt-4 sm:mt-6 text-green-400 font-medium text-sm sm:text-base">We review & add you within 24 hours</p>
+        </div>
+        <div class="card text-center">
+          <div class="text-5xl sm:text-6xl font-bold text-blue-400 mb-4">04</div>
+          <h3 class="text-xl sm:text-2xl font-bold mb-3">Access Granted!</h3>
+          <p class="text-gray-300 text-sm sm:text-base">Trade setups + all bonuses unlocked</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="py-16 sm:py-20 bg-[#0a0e17]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <h2 class="text-center text-4xl sm:text-5xl font-bold mb-12 sm:mb-16">REAL TRADER WINS – LWC POWER!</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
+        
+        <div class="card text-center">
+          <img src="https://i.postimg.cc/DwSnHKVJ/Screenshot-20260317-194106-com-gbox-com-instagram-android.jpg" alt="Testimonial 1" class="testimonial-img mx-auto mb-4">
+          <p class="text-base sm:text-xl italic text-gray-300">"Early group vibes – nice profits rolling in already!"</p>
+          <p class="mt-3 text-blue-400 font-bold text-sm sm:text-base">— Trader from 2021</p>
+        </div>
+
+        <div class="card text-center">
+          <img src="https://i.postimg.cc/W1dTCPRw/Screenshot-20260317-194156-com-gbox-com-instagram-android.jpg" alt="Testimonial 2" class="testimonial-img mx-auto mb-4">
+          <p class="text-base sm:text-xl italic text-gray-300">"Profits look good! Impressed – looking forward to more 🔥"</p>
+          <p class="mt-3 text-blue-400 font-bold text-sm sm:text-base">— Group Members 2022</p>
+        </div>
+
+        <div class="card text-center">
+          <img src="https://i.postimg.cc/jSDtmrVh/Screenshot-20260317-194201-com-gbox-com-instagram-android.jpg" alt="Testimonial 3" class="testimonial-img mx-auto mb-4">
+          <p class="text-base sm:text-xl italic text-gray-300">"+2,020 USD (206% return) – LWC copy trading crushing it!"</p>
+          <p class="mt-3 text-blue-400 font-bold text-sm sm:text-base">— Verified Profit Run</p>
+        </div>
+
+        <div class="card text-center">
+          <img src="https://i.postimg.cc/x1XnhSrx/Screenshot-20260317-194206-com-gbox-com-instagram-android.jpg" alt="Testimonial 4" class="testimonial-img mx-auto mb-4">
+          <p class="text-base sm:text-xl italic text-gray-300">"Feeling more confident alhumdulillah – thanks DaltaForce!"</p>
+          <p class="mt-3 text-blue-400 font-bold text-sm sm:text-base">— Happy Student 2022</p>
+        </div>
+
+        <div class="card text-center">
+          <img src="https://i.postimg.cc/T3KfFX8t/Screenshot-20260317-194210-com-gbox-com-instagram-android.jpg" alt="Testimonial 5" class="testimonial-img mx-auto mb-4">
+          <p class="text-base sm:text-xl italic text-gray-300">"More wins incoming! 🔥"</p>
+          <p class="mt-3 text-blue-400 font-bold text-sm sm:text-base">— LWC Member</p>
+        </div>
+
+        <div class="card text-center">
+          <img src="https://i.postimg.cc/sgbsR0yH/Screenshot-20260317-194214-com-gbox-com-instagram-android.jpg" alt="Testimonial 6" class="testimonial-img mx-auto mb-4">
+          <p class="text-base sm:text-xl italic text-gray-300">"Loving the signals!"</p>
+          <p class="mt-3 text-blue-400 font-bold text-sm sm:text-base">— Happy Trader</p>
+        </div>
+
+        <div class="card text-center">
+          <img src="https://i.postimg.cc/dVgwKSwP/Screenshot-20260317-194229-com-gbox-com-instagram-android.jpg" alt="Testimonial 7" class="testimonial-img mx-auto mb-4">
+          <p class="text-base sm:text-xl italic text-gray-300">"Profits stacking up 💰"</p>
+          <p class="mt-3 text-blue-400 font-bold text-sm sm:text-base">— Group Member</p>
+        </div>
+
+        <div class="card text-center">
+          <img src="https://i.postimg.cc/y82szrB2/Screenshot-20260317-194318-com-gbox-com-instagram-android.jpg" alt="Testimonial 8" class="testimonial-img mx-auto mb-4">
+          <p class="text-base sm:text-xl italic text-gray-300">"Best decision ever!"</p>
+          <p class="mt-3 text-blue-400 font-bold text-sm sm:text-base">— Verified Win</p>
+        </div>
+
+        <div class="card text-center">
+          <img src="https://i.postimg.cc/2SgrfXm2/Screenshot-20260317-194353-com-gbox-com-instagram-android.jpg" alt="Testimonial 9" class="testimonial-img mx-auto mb-4">
+          <p class="text-base sm:text-xl italic text-gray-300">"Thanks Dalton! 🙌"</p>
+          <p class="mt-3 text-blue-400 font-bold text-sm sm:text-base">— LWC Trader</p>
+        </div>
+
+        <div class="card text-center">
+          <img src="https://i.postimg.cc/K8Cxysxb/Screenshot-20260317-194419-com-gbox-com-instagram-android.jpg" alt="Testimonial 10" class="testimonial-img mx-auto mb-4">
+          <p class="text-base sm:text-xl italic text-gray-300">"Crushing it with LWC"</p>
+          <p class="mt-3 text-blue-400 font-bold text-sm sm:text-base">— Copy Trading Success</p>
+        </div>
+
+        <div class="card text-center">
+          <img src="https://i.postimg.cc/Z5X4hD4b/Screenshot-20260317-194431-com-gbox-com-instagram-android.jpg" alt="Testimonial 11" class="testimonial-img mx-auto mb-4">
+          <p class="text-base sm:text-xl italic text-gray-300">"More profits rolling in!"</p>
+          <p class="mt-3 text-blue-400 font-bold text-sm sm:text-base">— Group Chat Win</p>
+        </div>
+
+        <div class="card text-center">
+          <img src="https://i.postimg.cc/MGRxZbKC/Screenshot-20260317-194449-com-gbox-com-instagram-android.jpg" alt="Testimonial 12" class="testimonial-img mx-auto mb-4">
+          <p class="text-base sm:text-xl italic text-gray-300">"LWC changing lives 🔥"</p>
+          <p class="mt-3 text-blue-400 font-bold text-sm sm:text-base">— Real Trader</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#0a0e17] border-t border-gray-800 py-12 sm:py-16 text-center px-4">
+    <img src="https://i.postimg.cc/rFTyYHgT/Screenshot-20260318-173858.jpg" alt="LWC Logo" class="h-20 sm:h-24 mx-auto mb-6">
+    <p class="text-3xl sm:text-4xl font-bold mb-3">Limitless Wealth Creation</p>
+    <p class="text-lg sm:text-xl text-blue-400 mb-4">Motivating, Enriching and Empowering</p>
+    <p class="text-base sm:text-lg mb-3">© 2026 LWC Trading • Cape Town, South Africa</p>
+    <p class="text-gray-400 mb-6 text-sm sm:text-base">Trading involves high risk. Not financial advice.</p>
+    <a href="https://t.me/+Ykqiah9gSCBjOWFk" target="_blank" rel="noopener noreferrer"
+       class="btn-primary inline-block text-lg sm:text-xl px-8 sm:px-10 py-4 sm:py-5">
+      👉 JOIN TELEGRAM COMMUNITY
+    </a>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    toggle.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+      menu.style.maxHeight = menu.classList.contains('hidden') ? '0' : menu.scrollHeight + 'px';
+    });
+
+    document.getElementById('access-form')?.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert("Thank you! Your submission has been received. We'll review and add you within 24 hours.");
+      this.reset();
+    });
+  </script>
+</body>
+</html>
